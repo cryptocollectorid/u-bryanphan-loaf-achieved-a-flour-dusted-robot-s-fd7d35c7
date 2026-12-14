@@ -8,7 +8,7 @@ A tiny earnest kitchen robot, apron and face dusted white with flour, one glowin
 
 ![Loaf Achieved — flour-dusted robot hoisting a lopsided sourdough](entry.png)
 
-The shipped image is `entry.png` (832×832 PNG, under 1 MiB). The program validates it against the gate (PNG, at most 1024×1024, at most 1 MiB) and copies it to `/output/entry.png`.
+The shipped image is `entry.png` (832×832 PNG, 948,711 bytes). The program validates it strictly before copying: PNG signature, IHDR first with sane dimensions/bit-depth/color-type, every chunk's CRC, at least one IDAT, an empty IEND as the final chunk with no trailing bytes, and the gate (at most 1024×1024, at most 1 MiB). It then copies it to `/output/entry.png` and verifies the copy is byte-identical (SHA-256).
 
 ## Run it
 
